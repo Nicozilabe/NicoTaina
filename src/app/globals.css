@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf7f2;
+  --surface-card: #ffffff;
+  --surface-soft: #f5efe6;
+  --ink-primary: #2a2421;
+  --ink-muted: #6e635d;
+  --accent-rose: #c46d6a;
+  --accent-rose-soft: #f4e4e2;
+  --accent-rose-deep: #a5524f;
+  --border-warm: #e8dfd5;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
