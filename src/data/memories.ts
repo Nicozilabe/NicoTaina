@@ -2,6 +2,32 @@ import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
+    id: "mem-2026-08-22",
+    date: "2026-08-22",
+    title: "El amor de la rubia",
+    note: "22 de agosto — el amor de la rubia.",
+    media: [
+      {
+        id: "2026-08-22-foto-1",
+        type: "image",
+        src: "/memories/2026-08-22/foto-1.jpg",
+        alt: "El amor de la rubia - 22 de agosto de 2026 - Foto 1",
+      },
+      {
+        id: "2026-08-22-foto-2",
+        type: "image",
+        src: "/memories/2026-08-22/foto-2.jpg",
+        alt: "El amor de la rubia - 22 de agosto de 2026 - Foto 2",
+      },
+      {
+        id: "2026-08-22-foto-3",
+        type: "image",
+        src: "/memories/2026-08-22/foto-3.jpg",
+        alt: "El amor de la rubia - 22 de agosto de 2026 - Foto 3",
+      },
+    ],
+  },
+  {
     id: "mem-2026-10-18",
     date: "2026-10-18",
     title: "La visita de los padres del Frailejón Ernesto Pérez",
