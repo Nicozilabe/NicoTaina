@@ -1,4 +1,4 @@
-import type { MemoryEntry } from "@/types/memory";
+import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
@@ -28,3 +28,37 @@ export const MEMORIES: MemoryEntry[] = [
     ],
   },
 ];
+
+export const MEMORABLE_COLLECTION: MemorableCollection = {
+  id: "recuerdos-memorables",
+  title: "Recuerdos Memorables",
+  subtitle: "Cartas, fotos y videos especiales que guardamos más allá de una fecha.",
+  items: [
+    {
+      id: "memorable-pdf-1",
+      type: "pdf",
+      title: "Para El Amor De Mi Vida",
+      src: "/memories/memorables/para-el-amor-de-mi-vida.pdf",
+      alt: "Para El Amor De Mi Vida (PDF)",
+      caption: "Carta / libro especial en PDF",
+    },
+    {
+      id: "memorable-foto-1",
+      type: "image",
+      src: "/memories/memorables/foto-1.jpeg",
+      alt: "Recuerdo memorable - Foto 1",
+    },
+    {
+      id: "memorable-foto-2",
+      type: "image",
+      src: "/memories/memorables/foto-2.jpeg",
+      alt: "Recuerdo memorable - Foto 2",
+    },
+    {
+      id: "memorable-video-1",
+      type: "video",
+      src: "/memories/memorables/video-1.mp4",
+      alt: "Recuerdo memorable - Video",
+    },
+  ],
+};

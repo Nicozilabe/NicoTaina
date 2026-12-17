@@ -1,5 +1,5 @@
-import { MEMORIES } from "@/data/memories";
-import type { MemoryEntry } from "@/types/memory";
+import { MEMORABLE_COLLECTION, MEMORIES } from "@/data/memories";
+import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 /**
  * Capa de acceso a los recuerdos.
@@ -10,6 +10,10 @@ import type { MemoryEntry } from "@/types/memory";
 
 export function getAllMemories(): MemoryEntry[] {
   return [...MEMORIES].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getMemorableCollection(): MemorableCollection {
+  return MEMORABLE_COLLECTION;
 }
 
 export function getMemoriesByDate(

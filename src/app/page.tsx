@@ -1,7 +1,14 @@
 import { AlbumShell } from "@/components/AlbumShell";
-import { getAllMemories } from "@/lib/memories";
+import { getAllMemories, getMemorableCollection } from "@/lib/memories";
 
 export default function HomePage() {
   const memories = getAllMemories();
-  return <AlbumShell memories={memories} />;
+  const memorableCollection = getMemorableCollection();
+
+  return (
+    <AlbumShell
+      memories={memories}
+      memorableCollection={memorableCollection}
+    />
+  );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Heart } from "lucide-react";
+import { CalendarDays, Heart, Sparkles } from "lucide-react";
 import { AnniversaryCountdown } from "@/components/AnniversaryCountdown";
+import { MemorableMemories } from "@/components/MemorableMemories";
 import { MemoryCalendar } from "@/components/MemoryCalendar";
 import { MemoryGallery } from "@/components/MemoryGallery";
 import { toDateKey } from "@/lib/dates";
@@ -12,18 +13,22 @@ import {
   getMemoriesByDate,
   getMemoryCountByDate,
 } from "@/lib/memories";
-import type { MemoryEntry } from "@/types/memory";
+import type { MemorableCollection, MemoryEntry } from "@/types/memory";
+
+type AlbumTab = "calendar" | "memorables";
 
 type AlbumShellProps = {
   memories: MemoryEntry[];
+  memorableCollection: MemorableCollection;
 };
 
-export function AlbumShell({ memories }: AlbumShellProps) {
+export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
   const latestMemoryDate = useMemo(
     () => getLatestMemoryDate(memories),
     [memories]
   );
 
+  const [activeTab, setActiveTab] = useState<AlbumTab>("calendar");
   const [selectedDate, setSelectedDate] = useState<string>(
     () => latestMemoryDate ?? toDateKey(new Date())
   );
@@ -63,27 +68,79 @@ export function AlbumShell({ memories }: AlbumShellProps) {
         </div>
 
         <AnniversaryCountdown />
+
+        {/* Section Tabs */}
+        <nav
+          aria-label="Secciones del álbum"
+          className="inline-flex w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--surface-card)] p-1.5 shadow-[0_8px_30px_rgb(42,36,33,0.03)] sm:w-auto sm:self-start"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveTab("calendar")}
+            aria-pressed={activeTab === "calendar"}
+            className={[
+              "inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition sm:flex-initial",
+              activeTab === "calendar"
+                ? "bg-[var(--accent-rose)] text-white shadow-sm"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]",
+            ].join(" ")}
+          >
+            <CalendarDays className="h-4 w-4" />
+            <span>Calendario</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("memorables")}
+            aria-pressed={activeTab === "memorables"}
+            className={[
+              "inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition sm:flex-initial",
+              activeTab === "memorables"
+                ? "bg-[var(--accent-rose)] text-white shadow-sm"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]",
+            ].join(" ")}
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>Recuerdos Memorables</span>
+            <span
+              className={[
+                "rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                activeTab === "memorables"
+                  ? "bg-white/20 text-white"
+                  : "bg-[var(--accent-rose-soft)] text-[var(--accent-rose-deep)]",
+              ].join(" ")}
+            >
+              {memorableCollection.items.length}
+            </span>
+          </button>
+        </nav>
       </header>
 
-      {/* Main Content: Sticky Calendar + Day Gallery */}
-      <main className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[340px_1fr] lg:gap-8">
-        <div className="lg:sticky lg:top-6">
-          <MemoryCalendar
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            memoryCountByDate={memoryCountByDate}
-            latestMemoryDate={latestMemoryDate}
-          />
-        </div>
+      {/* Main Content */}
+      {activeTab === "calendar" ? (
+        <main className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[340px_1fr] lg:gap-8">
+          <div className="lg:sticky lg:top-6">
+            <MemoryCalendar
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              memoryCountByDate={memoryCountByDate}
+              latestMemoryDate={latestMemoryDate}
+            />
+          </div>
 
-        <MemoryGallery
-          selectedDate={selectedDate}
-          entries={entriesForSelectedDate}
-          datesWithMemories={datesWithMemories}
-          latestMemoryDate={latestMemoryDate}
-          onSelectDate={setSelectedDate}
-        />
-      </main>
+          <MemoryGallery
+            selectedDate={selectedDate}
+            entries={entriesForSelectedDate}
+            datesWithMemories={datesWithMemories}
+            latestMemoryDate={latestMemoryDate}
+            onSelectDate={setSelectedDate}
+          />
+        </main>
+      ) : (
+        <main>
+          <MemorableMemories collection={memorableCollection} />
+        </main>
+      )}
     </div>
   );
 }
