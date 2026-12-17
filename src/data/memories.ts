@@ -20,6 +20,18 @@ export const MEMORIES: MemoryEntry[] = [
         alt: "Recuerdo del 13 de diciembre de 2026 - Foto 2",
       },
       {
+        id: "2026-12-13-foto-3",
+        type: "image",
+        src: "/memories/2026-12-13/foto-3.jpeg",
+        alt: "Recuerdo del 13 de diciembre de 2026 - Foto 3",
+      },
+      {
+        id: "2026-12-13-foto-4",
+        type: "image",
+        src: "/memories/2026-12-13/foto-4.jpeg",
+        alt: "Recuerdo del 13 de diciembre de 2026 - Foto 4",
+      },
+      {
         id: "2026-12-13-video-1",
         type: "video",
         src: "/memories/2026-12-13/video-1.mp4",
