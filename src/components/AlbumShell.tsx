@@ -6,7 +6,6 @@ import { AnniversaryCountdown } from "@/components/AnniversaryCountdown";
 import { MemorableMemories } from "@/components/MemorableMemories";
 import { MemoryCalendar } from "@/components/MemoryCalendar";
 import { MemoryGallery } from "@/components/MemoryGallery";
-import { toDateKey } from "@/lib/dates";
 import {
   getDatesWithMemories,
   getLatestMemoryDate,
@@ -29,9 +28,7 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
   );
 
   const [activeTab, setActiveTab] = useState<AlbumTab>("calendar");
-  const [selectedDate, setSelectedDate] = useState<string>(
-    () => latestMemoryDate ?? toDateKey(new Date())
-  );
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   const datesWithMemories = useMemo(
     () => getDatesWithMemories(memories),
@@ -43,8 +40,11 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
     [memories]
   );
 
-  const entriesForSelectedDate = useMemo(
-    () => getMemoriesByDate(selectedDate, memories),
+  const visibleEntries = useMemo(
+    () =>
+      selectedDate === null
+        ? memories
+        : getMemoriesByDate(selectedDate, memories),
     [selectedDate, memories]
   );
 
@@ -86,7 +86,7 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
             ].join(" ")}
           >
             <CalendarDays className="h-4 w-4" />
-            <span>Calendario</span>
+            <span>Álbum</span>
           </button>
 
           <button
@@ -130,7 +130,7 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
 
           <MemoryGallery
             selectedDate={selectedDate}
-            entries={entriesForSelectedDate}
+            entries={visibleEntries}
             datesWithMemories={datesWithMemories}
             latestMemoryDate={latestMemoryDate}
             onSelectDate={setSelectedDate}

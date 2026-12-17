@@ -14,11 +14,11 @@ import { formatSpanishLongDate } from "@/lib/dates";
 import type { MediaItem, MemoryEntry } from "@/types/memory";
 
 type MemoryGalleryProps = {
-  selectedDate: string;
+  selectedDate: string | null;
   entries: MemoryEntry[];
   datesWithMemories: string[];
   latestMemoryDate: string | null;
-  onSelectDate: (date: string) => void;
+  onSelectDate: (date: string | null) => void;
 };
 
 export function MemoryGallery({
@@ -28,7 +28,7 @@ export function MemoryGallery({
   latestMemoryDate,
   onSelectDate,
 }: MemoryGalleryProps) {
-  const allMediaForDay = useMemo(
+  const allMedia = useMemo(
     () => entries.flatMap((entry) => entry.media),
     [entries]
   );
@@ -44,17 +44,17 @@ export function MemoryGallery({
 
   const showPrevMedia = useCallback(() => {
     setLightboxIndex((prev) => {
-      if (prev === null || allMediaForDay.length === 0) return null;
-      return (prev - 1 + allMediaForDay.length) % allMediaForDay.length;
+      if (prev === null || allMedia.length === 0) return null;
+      return (prev - 1 + allMedia.length) % allMedia.length;
     });
-  }, [allMediaForDay.length]);
+  }, [allMedia.length]);
 
   const showNextMedia = useCallback(() => {
     setLightboxIndex((prev) => {
-      if (prev === null || allMediaForDay.length === 0) return null;
-      return (prev + 1) % allMediaForDay.length;
+      if (prev === null || allMedia.length === 0) return null;
+      return (prev + 1) % allMedia.length;
     });
-  }, [allMediaForDay.length]);
+  }, [allMedia.length]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -71,53 +71,89 @@ export function MemoryGallery({
 
   // Previous / Next day with memories relative to selectedDate
   const prevMemoryDate = useMemo(() => {
+    if (selectedDate === null) return null;
     const earlier = datesWithMemories.filter((d) => d < selectedDate);
     return earlier.length > 0 ? earlier[earlier.length - 1] : null;
   }, [datesWithMemories, selectedDate]);
 
   const nextMemoryDate = useMemo(() => {
+    if (selectedDate === null) return null;
     const later = datesWithMemories.filter((d) => d > selectedDate);
     return later.length > 0 ? later[0] : null;
   }, [datesWithMemories, selectedDate]);
 
   const activeMedia: MediaItem | null =
-    lightboxIndex !== null ? allMediaForDay[lightboxIndex] ?? null : null;
+    lightboxIndex !== null ? allMedia[lightboxIndex] ?? null : null;
 
-  const isAnniversaryDay = selectedDate.endsWith("-04-07");
+  const isAnniversaryDay = selectedDate?.endsWith("-04-07") ?? false;
 
   return (
     <section className="space-y-6">
-      {/* Day Header + Quick Day Navigation */}
+      {/* Header + Quick Navigation */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-warm)] bg-[var(--surface-card)] p-5 shadow-[0_8px_30px_rgb(42,36,33,0.04)] sm:flex-row sm:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-rose-deep)]">
-            {isAnniversaryDay ? "Día de aniversario · 7/4" : "Recuerdos del día"}
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
-            {formatSpanishLongDate(selectedDate)}
-          </h2>
-        </div>
+        {selectedDate === null ? (
+          <>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-rose-deep)]">
+                Línea de tiempo
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+                Todos nuestros recuerdos
+              </h2>
+            </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <button
-            type="button"
-            disabled={!prevMemoryDate}
-            onClick={() => prevMemoryDate && onSelectDate(prevMemoryDate)}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-rose)] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Día anterior
-          </button>
-          <button
-            type="button"
-            disabled={!nextMemoryDate}
-            onClick={() => nextMemoryDate && onSelectDate(nextMemoryDate)}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-rose)] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Día siguiente
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <span className="rounded-full bg-[var(--surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)]">
+                {entries.length} {entries.length === 1 ? "día" : "días"}
+              </span>
+              <span className="rounded-full bg-[var(--accent-rose-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent-rose-deep)]">
+                {allMedia.length}{" "}
+                {allMedia.length === 1 ? "recuerdo" : "recuerdos"}
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-rose-deep)]">
+                {isAnniversaryDay
+                  ? "Día de aniversario · 7/4"
+                  : "Recuerdos del día"}
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+                {formatSpanishLongDate(selectedDate)}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => onSelectDate(null)}
+                className="rounded-xl bg-[var(--accent-rose-soft)] px-3 py-2 text-xs font-medium text-[var(--accent-rose-deep)] transition hover:bg-[var(--accent-rose)] hover:text-white"
+              >
+                Ver todos
+              </button>
+              <button
+                type="button"
+                disabled={!prevMemoryDate}
+                onClick={() => prevMemoryDate && onSelectDate(prevMemoryDate)}
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-rose)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Día anterior
+              </button>
+              <button
+                type="button"
+                disabled={!nextMemoryDate}
+                onClick={() => nextMemoryDate && onSelectDate(nextMemoryDate)}
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-rose)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Día siguiente
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Empty state if selected day has no memories */}
@@ -130,18 +166,27 @@ export function MemoryGallery({
             Todavía no hay recuerdos guardados para este día
           </h3>
           <p className="mt-1.5 max-w-md text-sm text-[var(--ink-muted)]">
-            Podés elegir un día marcado en el calendario o volver al último día
-            con fotos y videos.
+            Podés volver a ver toda la línea de tiempo o elegir un día marcado
+            en el calendario.
           </p>
-          {latestMemoryDate && latestMemoryDate !== selectedDate && (
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
-              onClick={() => onSelectDate(latestMemoryDate)}
-              className="mt-5 rounded-xl bg-[var(--accent-rose)] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[var(--accent-rose-deep)]"
+              onClick={() => onSelectDate(null)}
+              className="rounded-xl bg-[var(--accent-rose)] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[var(--accent-rose-deep)]"
             >
-              Ir al último recuerdo
+              Ver todos los recuerdos
             </button>
-          )}
+            {latestMemoryDate && latestMemoryDate !== selectedDate && (
+              <button
+                type="button"
+                onClick={() => onSelectDate(latestMemoryDate)}
+                className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent-rose)]"
+              >
+                Ir al último recuerdo
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="space-y-6">
@@ -152,6 +197,15 @@ export function MemoryGallery({
             >
               <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-warm)]/70 pb-4">
                 <div>
+                  {selectedDate === null && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectDate(entry.date)}
+                      className="mb-1 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-rose-deep)] transition hover:underline"
+                    >
+                      {formatSpanishLongDate(entry.date)}
+                    </button>
+                  )}
                   <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
                     {entry.title}
                   </h3>
@@ -179,7 +233,7 @@ export function MemoryGallery({
               {/* Responsive Media Grid */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {entry.media.map((item) => {
-                  const mediaIndex = allMediaForDay.findIndex(
+                  const mediaIndex = allMedia.findIndex(
                     (m) => m.id === item.id
                   );
 
@@ -264,7 +318,7 @@ export function MemoryGallery({
           >
             <div className="mb-3 flex w-full items-center justify-between text-xs text-white/80">
               <span>
-                {lightboxIndex + 1} / {allMediaForDay.length}
+                {lightboxIndex + 1} / {allMedia.length}
               </span>
               <button
                 type="button"
@@ -277,7 +331,7 @@ export function MemoryGallery({
             </div>
 
             <div className="relative flex w-full items-center justify-center">
-              {allMediaForDay.length > 1 && (
+              {allMedia.length > 1 && (
                 <button
                   type="button"
                   onClick={showPrevMedia}
@@ -305,7 +359,7 @@ export function MemoryGallery({
                 />
               )}
 
-              {allMediaForDay.length > 1 && (
+              {allMedia.length > 1 && (
                 <button
                   type="button"
                   onClick={showNextMedia}

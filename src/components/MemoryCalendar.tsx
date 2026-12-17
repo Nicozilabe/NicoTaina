@@ -9,8 +9,8 @@ import {
 } from "@/lib/dates";
 
 type MemoryCalendarProps = {
-  selectedDate: string;
-  onSelectDate: (date: string) => void;
+  selectedDate: string | null;
+  onSelectDate: (date: string | null) => void;
   memoryCountByDate: Record<string, number>;
   latestMemoryDate: string | null;
 };
@@ -23,10 +23,10 @@ export function MemoryCalendar({
   memoryCountByDate,
   latestMemoryDate,
 }: MemoryCalendarProps) {
-  const initialDate = useMemo(
-    () => parseLocalDate(selectedDate),
-    [selectedDate]
-  );
+  const initialDate = useMemo(() => {
+    const fallback = selectedDate ?? latestMemoryDate;
+    return fallback ? parseLocalDate(fallback) : new Date();
+  }, [selectedDate, latestMemoryDate]);
 
   const [viewYear, setViewYear] = useState(initialDate.getFullYear());
   const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
@@ -36,8 +36,9 @@ export function MemoryCalendar({
     setTodayKey(toDateKey(new Date()));
   }, []);
 
-  // Keep calendar month in sync when user jumps to another day from gallery controls
+  // Keep calendar month in sync when user jumps to a specific day
   useEffect(() => {
+    if (selectedDate === null) return;
     const parsed = parseLocalDate(selectedDate);
     setViewYear(parsed.getFullYear());
     setViewMonth(parsed.getMonth());
@@ -192,7 +193,9 @@ export function MemoryCalendar({
             <button
               key={cell.dateKey}
               type="button"
-              onClick={() => onSelectDate(cell.dateKey)}
+              onClick={() =>
+                onSelectDate(isSelected ? null : cell.dateKey)
+              }
               title={
                 hasMemories
                   ? `${cell.dateKey}: ${mediaCount} ${
@@ -253,7 +256,20 @@ export function MemoryCalendar({
 
       {/* Quick actions + legend */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-warm)] pt-3.5">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onSelectDate(null)}
+            aria-pressed={selectedDate === null}
+            className={[
+              "rounded-lg px-2.5 py-1.5 text-xs font-medium transition",
+              selectedDate === null
+                ? "bg-[var(--accent-rose)] text-white shadow-sm"
+                : "border border-[var(--border-warm)] bg-[var(--bg-ivory)] text-[var(--ink-primary)] hover:border-[var(--accent-rose)]",
+            ].join(" ")}
+          >
+            Todos
+          </button>
           {latestMemoryDate && (
             <button
               type="button"
