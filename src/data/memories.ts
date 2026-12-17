@@ -2,6 +2,40 @@ import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
+    id: "mem-2026-11-11",
+    date: "2026-11-11",
+    title: "Día de amor de la gorda",
+    note: "11 de noviembre — el día de amor de la gorda.",
+    media: [
+      {
+        id: "2026-11-11-foto-1",
+        type: "image",
+        src: "/memories/2026-11-11/foto-1.jpg",
+        alt: "Día de amor de la gorda - 11 de noviembre de 2026",
+      },
+      {
+        id: "2026-11-11-foto-2",
+        type: "image",
+        src: "/memories/2026-11-11/foto-2.jpg",
+        alt: "Día de amor de la gorda - 11 de noviembre de 2026 - Foto 2",
+      },
+    ],
+  },
+  {
+    id: "mem-2026-11-13",
+    date: "2026-11-13",
+    title: "Ojitos lindos",
+    note: "13 de noviembre — ojitos lindos.",
+    media: [
+      {
+        id: "2026-11-13-foto-1",
+        type: "image",
+        src: "/memories/2026-11-13/foto-1.jpg",
+        alt: "Ojitos lindos - 13 de noviembre de 2026",
+      },
+    ],
+  },
+  {
     id: "mem-2026-12-13",
     date: "2026-12-13",
     title: "13 de diciembre",
