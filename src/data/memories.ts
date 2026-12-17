@@ -2,6 +2,26 @@ import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
+    id: "mem-2026-10-18",
+    date: "2026-10-18",
+    title: "La visita de los padres del Frailejón Ernesto Pérez",
+    note: "18 de octubre — la visita de los padres del Frailejón Ernesto Pérez.",
+    media: [
+      {
+        id: "2026-10-18-foto-1",
+        type: "image",
+        src: "/memories/2026-10-18/foto-1.jpg",
+        alt: "La visita de los padres del Frailejón Ernesto Pérez - 18 de octubre de 2026 - Foto 1",
+      },
+      {
+        id: "2026-10-18-foto-2",
+        type: "image",
+        src: "/memories/2026-10-18/foto-2.jpg",
+        alt: "La visita de los padres del Frailejón Ernesto Pérez - 18 de octubre de 2026 - Foto 2",
+      },
+    ],
+  },
+  {
     id: "mem-2026-11-11",
     date: "2026-11-11",
     title: "Día de amor de la gorda",
