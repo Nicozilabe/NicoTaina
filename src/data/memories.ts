@@ -2,6 +2,50 @@ import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
+    id: "mem-2026-04-17",
+    date: "2026-04-17",
+    title: "El día del Airbnb",
+    note: "17 de abril — el día del Airbnb.",
+    media: [
+      {
+        id: "2026-04-17-foto-1",
+        type: "image",
+        src: "/memories/2026-04-17/foto-1.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 1",
+      },
+      {
+        id: "2026-04-17-foto-2",
+        type: "image",
+        src: "/memories/2026-04-17/foto-2.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 2",
+      },
+      {
+        id: "2026-04-17-foto-3",
+        type: "image",
+        src: "/memories/2026-04-17/foto-3.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 3",
+      },
+      {
+        id: "2026-04-17-foto-4",
+        type: "image",
+        src: "/memories/2026-04-17/foto-4.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 4",
+      },
+      {
+        id: "2026-04-17-foto-5",
+        type: "image",
+        src: "/memories/2026-04-17/foto-5.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 5",
+      },
+      {
+        id: "2026-04-17-foto-6",
+        type: "image",
+        src: "/memories/2026-04-17/foto-6.jpg",
+        alt: "El día del Airbnb - 17 de abril de 2026 - Foto 6",
+      },
+    ],
+  },
+  {
     id: "mem-2026-06-17",
     date: "2026-06-17",
     title: "El día de copiarle la campera al Prum",
