@@ -2,6 +2,26 @@ import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 export const MEMORIES: MemoryEntry[] = [
   {
+    id: "mem-2026-06-17",
+    date: "2026-06-17",
+    title: "El día de copiarle la campera al Prum",
+    note: "17 de junio — el día de copiarle la campera al Prum.",
+    media: [
+      {
+        id: "2026-06-17-foto-1",
+        type: "image",
+        src: "/memories/2026-06-17/foto-1.jpg",
+        alt: "El día de copiarle la campera al Prum - 17 de junio de 2026 - Foto 1",
+      },
+      {
+        id: "2026-06-17-foto-2",
+        type: "image",
+        src: "/memories/2026-06-17/foto-2.jpg",
+        alt: "El día de copiarle la campera al Prum - 17 de junio de 2026 - Foto 2",
+      },
+    ],
+  },
+  {
     id: "mem-2026-08-22",
     date: "2026-08-22",
     title: "El amor de la rubia",
