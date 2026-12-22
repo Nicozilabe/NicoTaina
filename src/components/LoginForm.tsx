@@ -67,7 +67,7 @@ export function LoginForm() {
               htmlFor="username"
               className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
             >
-              Usuario
+              Nombre de usuario
             </label>
             <input
               id="username"
@@ -77,7 +77,7 @@ export function LoginForm() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="nicoprum o taina"
+              placeholder="Tu nombre de usuario"
               className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent-rose)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-rose)]/25"
             />
           </div>
