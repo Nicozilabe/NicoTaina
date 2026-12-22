@@ -32,8 +32,8 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      - name: Build static export
+      - name: Build application
         run: npm run build
 
-      - name: Verify static output
-        run: test -f out/index.html
+      - name: Verify build output
+        run: test -f .next/BUILD_ID

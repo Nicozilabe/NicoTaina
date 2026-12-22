@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalendarDays, Heart, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { CalendarDays, Heart, LogOut, Sparkles } from "lucide-react";
 import { AnniversaryCountdown } from "@/components/AnniversaryCountdown";
 import { MemorableMemories } from "@/components/MemorableMemories";
 import { MemoryCalendar } from "@/components/MemoryCalendar";
@@ -12,6 +13,7 @@ import {
   getMemoriesByDate,
   getMemoryCountByDate,
 } from "@/lib/memories";
+import type { AuthUser } from "@/lib/auth";
 import type { MemorableCollection, MemoryEntry } from "@/types/memory";
 
 type AlbumTab = "calendar" | "memorables";
@@ -19,9 +21,15 @@ type AlbumTab = "calendar" | "memorables";
 type AlbumShellProps = {
   memories: MemoryEntry[];
   memorableCollection: MemorableCollection;
+  currentUser: AuthUser;
 };
 
-export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
+export function AlbumShell({
+  memories,
+  memorableCollection,
+  currentUser,
+}: AlbumShellProps) {
+  const router = useRouter();
   const latestMemoryDate = useMemo(
     () => getLatestMemoryDate(memories),
     [memories]
@@ -29,6 +37,17 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
 
   const [activeTab, setActiveTab] = useState<AlbumTab>("calendar");
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      router.push("/login");
+      router.refresh();
+    }
+  };
 
   const datesWithMemories = useMemo(
     () => getDatesWithMemories(memories),
@@ -62,9 +81,25 @@ export function AlbumShell({ memories, memorableCollection }: AlbumShellProps) {
               Nico &amp; Taina
             </h1>
           </div>
-          <p className="max-w-sm text-sm text-[var(--ink-muted)] sm:text-right">
-            Un lugar privado para guardar nuestros días, fotos y videos juntos.
-          </p>
+          <div className="flex flex-col items-start gap-2.5 sm:items-end">
+            <div className="flex items-center gap-2">
+              <span className="rounded-full border border-[var(--border-warm)] bg-[var(--surface-card)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)]">
+                Hola, {currentUser.displayName}
+              </span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)] transition hover:border-[var(--accent-rose)] hover:text-[var(--accent-rose-deep)] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                {loggingOut ? "Saliendo..." : "Salir"}
+              </button>
+            </div>
+            <p className="max-w-sm text-sm text-[var(--ink-muted)] sm:text-right">
+              Un lugar privado para guardar nuestros días, fotos y videos juntos.
+            </p>
+          </div>
         </div>
 
         <AnniversaryCountdown />
