@@ -183,6 +183,38 @@ export const MEMORIES: MemoryEntry[] = [
       },
     ],
   },
+  {
+    id: "mem-2026-12-22",
+    date: "2026-12-22",
+    title: "Me recibí y llegó Papá Noel para vos",
+    note: "Hoy fue un día inolvidable: llegó Papá Noel para vos y además me recibí. No hay nada que me haga más feliz que poder compartir este logro y estos momentos con vos, mi amor.",
+    media: [
+      {
+        id: "2026-12-22-foto-1",
+        type: "image",
+        src: "/memories/2026-12-22/foto-1.jpeg",
+        alt: "Me recibí y llegó Papá Noel para vos - 22 de diciembre de 2026 - Foto 1",
+      },
+      {
+        id: "2026-12-22-foto-2",
+        type: "image",
+        src: "/memories/2026-12-22/foto-2.jpeg",
+        alt: "Me recibí y llegó Papá Noel para vos - 22 de diciembre de 2026 - Foto 2",
+      },
+      {
+        id: "2026-12-22-foto-3",
+        type: "image",
+        src: "/memories/2026-12-22/foto-3.jpeg",
+        alt: "Me recibí y llegó Papá Noel para vos - 22 de diciembre de 2026 - Foto 3",
+      },
+      {
+        id: "2026-12-22-foto-4",
+        type: "image",
+        src: "/memories/2026-12-22/foto-4.jpeg",
+        alt: "Me recibí y llegó Papá Noel para vos - 22 de diciembre de 2026 - Foto 4",
+      },
+    ],
+  },
 ];
 
 export const MEMORABLE_COLLECTION: MemorableCollection = {
